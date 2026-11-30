@@ -1,7 +1,7 @@
 pipeline {
   agent any
   environment {
-    IMAGE = "saidessb/cicd-estk"
+    IMAGE = "saidessoubai/cicd-estk"
     TAG = "${env.BUILD_NUMBER}"
   }
   stages {
