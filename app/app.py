@@ -1,10 +1,11 @@
 from flask import Flask, jsonify
 import os
 app = Flask(__name__)
-VERSION = os.getenv("APP_VERSION", "v2.0.0")
+VERSION = os.getenv("APP_VERSION", "v1.0.0")
 @app.route("/")
 def home():
     return jsonify({"message": "Bonjour ESTK - Pipeline CI/CD !", "version": VERSION, "status": "OK"})
+    return "Hello ESTK - Version 2" 
 @app.route("/health")
 def health():
     return jsonify({"status": "healthy", "version": VERSION}), 200
