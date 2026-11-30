@@ -28,7 +28,14 @@ pipeline {
       }
     }
     stage('Deploy K8s') {
-      steps { bat 'kubectl --validate=false apply -f k8s/ && kubectl rollout status deployment/cicd-estk-app' }
+    steps {
+        bat '''
+            set KUBECONFIG=C:\\ProgramData\\Jenkins\\.jenkins\\.kube\\config
+            kubectl --validate=false apply -f k8s/
+            kubectl rollout status deployment/cicd-estk-app
+        '''
+    }
+}
     }
   }
   post {
