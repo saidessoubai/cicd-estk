@@ -83,7 +83,7 @@ pipeline {
                 // kubectl apply -f k8s/ = kay-deployi les 3 fichiers : configmap + deployment + service
                 // --validate=false = ma t-7awelch t-telechargi openapi mn Jenkins, 7it Jenkins ma3ndoch
                 // rollout status = tsenna 7ta Pod y-wli Running, 3ad goul SUCCESS
-                bat 'kubectl --validate=false apply -f k8s/ && kubectl rollout status deployment/cicd-estk-app'
+                bat 'kubectl --validate=false apply -f k8s/ && kubectl set image deployment/cicd-estk-app cicd-estk-app=${IMAGE}:${BUILD_NUMBER} && kubectl rollout status deployment/cicd-estk-app'
             }
         }
     }
