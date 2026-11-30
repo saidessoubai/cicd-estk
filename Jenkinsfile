@@ -9,7 +9,7 @@ pipeline {
       steps { checkout scm }
     }
     stage('Build') {
-      steps { bat 'pip install -r app/requirements.txt' }
+      steps { bat 'pip install -r app/requirements.txt && pip install pytest' }
     }
     stage('Tests') {
       steps { bat 'python -m pytest tests/ -v' }
